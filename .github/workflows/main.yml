@@ -1,0 +1,6 @@
+# copia aquí los archivos actualizados (reemplaza la ruta origen)
+cp -r "/home/thais/Documentos/Proyecto predeterminado/minecraft-server/tsmp-unicorn-plugin/." .
+
+git add .
+git commit -m "Add TSMP RP items and abilities"
+git push
