@@ -1,6 +1,32 @@
-# copia aquí los archivos actualizados (reemplaza la ruta origen)
-cp -r "/home/thais/Documentos/Proyecto predeterminado/minecraft-server/tsmp-unicorn-plugin/." .
+name: Build TSMPUnicorn
 
-git add .
-git commit -m "Add TSMP RP items and abilities"
-git push
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "pom.xml"
+      - "src/**"
+      - ".github/workflows/build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B clean package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: TSMPUnicorn-jar
+          path: target/*.jar
