@@ -1,0 +1,6 @@
+# Probabilidad de drop del Cuerno de Unicornio al matar un caballo (0.0 a 1.0)
+drop-chance: 0.10
+# Chance extra por nivel de Looting
+looting-bonus-per-level: 0.05
+# Solo dropea si lo mata un jugador
+require-player-kill: true

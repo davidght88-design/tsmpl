@@ -1,0 +1,13 @@
+name: TSMPUnicorn
+version: 1.0.0
+main: com.servidorrp.tsmpunicorn.TSMPUnicornPlugin
+api-version: '1.21'
+author: ServidorRP
+commands:
+  tsmpunicorn:
+    description: Give TSMP unicorn items
+    usage: /tsmpunicorn give <player> <horn|sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots>
+    permission: tsmpunicorn.give
+permissions:
+  tsmpunicorn.give:
+    default: op
